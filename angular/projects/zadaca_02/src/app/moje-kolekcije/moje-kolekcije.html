@@ -1,0 +1,53 @@
+<section class="hero">
+  <h1>Moje kolekcije</h1>
+  <p>Pregledaj i uređuj svoje kolekcije filmova.</p>
+</section>
+
+<section class="kolekcije-wrapper">
+  @if (kolekcije().length === 0) {
+  <div class="nema-rezultata">Nema kolekcija.</div>
+  } @else {
+  <div class="kolekcije-grid">
+    @for (k of kolekcije(); track k.kolekcija_id) {
+    <article class="kolekcija-kartica" (click)="otvoriKolekciju(k.kolekcija_id)">
+      <div class="kolekcija-slika-wrapper">
+        @if (k.putanja_istaknute_slike) {
+        <img [src]="k.putanja_istaknute_slike" />
+        } @else {
+        <div class="kolekcija-ikonica">🎬</div>
+        }
+      </div>
+
+      <div class="kolekcija-sadrzaj">
+        <div class="kolekcija-naziv">{{ k.naziv_kolekcije }}</div>
+        <div class="kolekcija-opis">{{ k.opis || 'Bez opisa.' }}</div>
+        <div class="kolekcija-meta">Kreirano: {{ formatirajDatum(k.datum_kreiranja) }}</div>
+
+        <div class="kolekcija-status">
+          <span [class.kolekcija-badge-javna]="k.javna" [class.kolekcija-badge-privatna]="!k.javna">
+            {{ k.javna ? 'Javna kolekcija' : 'Privatna kolekcija' }}
+          </span>
+
+          <button class="btn-toggle-javnost" (click)="toggleJavnost(k, $event)">
+            {{ k.javna ? 'Učini privatnom' : 'Učini javnom' }}
+          </button>
+        </div>
+
+        <div class="kolekcija-akcije">
+          <button class="btn-promijeni-sliku" (click)="pokreniUpload(k.kolekcija_id, $event)">
+            Promijeni sliku
+          </button>
+
+          <button class="btn-upload-sadrzaj" (click)="uploadSadrzaj(k.kolekcija_id, $event)">
+            Upload vlastitog sadržaja
+          </button>
+        </div>
+      </div>
+    </article>
+
+    }
+  </div>
+  }
+</section>
+
+<input id="upload-slika" type="file" accept="image/*" hidden (change)="handleUpload($event)" />

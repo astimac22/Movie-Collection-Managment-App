@@ -1,0 +1,15 @@
+<main>
+  <form (ngSubmit)="prijaviSe()">
+    <label>Korisničko ime</label>
+    <input type="text" [(ngModel)]="korime" name="korime" />
+
+    <label>Lozinka</label>
+    <input type="password" [(ngModel)]="lozinka" name="lozinka" />
+
+    <input type="submit" value="Prijavi se" />
+  </form>
+
+  @if (poruka) {
+  <div class="poruka">{{ poruka }}</div>
+  }
+</main>

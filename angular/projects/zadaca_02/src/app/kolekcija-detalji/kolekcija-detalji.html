@@ -1,0 +1,26 @@
+<div class="container">
+  <button class="btn-natrag" (click)="natrag()">⬅ Natrag</button>
+  <div id="poruka">{{ poruka() }}</div>
+
+  @if (sadrzaji().length === 0) {
+  <p>Kolekcija je prazna.</p>
+  } @else {
+  <div class="grid-sadrzaja">
+    @for (s of sadrzaji(); track s.sadrzaj_id) {
+    <div class="kartica-sadrzaja">
+      <img [src]="s.putanja" [alt]="s.naziv_sadrzaja" />
+
+      <div class="naziv">
+        {{ s.naziv_sadrzaja || 'Bez naziva' }}
+      </div>
+
+      @if (s.opis) {
+      <div class="opis-sadrzaja">{{ s.opis }}</div>
+      } @if (korisnik() && jeAutor(s.autor_id)) {
+      <button class="btn-brisi" (click)="obrisi(s.sadrzaj_id)">Obriši</button>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>

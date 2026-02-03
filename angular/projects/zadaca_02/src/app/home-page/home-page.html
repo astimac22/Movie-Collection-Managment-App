@@ -1,0 +1,35 @@
+<main>
+  <section class="hero">
+    <h1>Javne kolekcije</h1>
+    <p>Pregledaj dostupne javne kolekcije i otkrij nove filmove.</p>
+  </section>
+
+  @if (kolekcijeService.prijavljen()) {
+  <section class="controls">
+    <input
+      type="text"
+      placeholder="Pretraži kolekcije (min. 3 znaka)"
+      (input)="promjenaPretrage($any($event.target).value)"
+    />
+  </section>
+  }
+
+  <div class="kolekcije-grid">
+    @for (k of kolekcijeService.kolekcije; track k.kolekcija_id) {
+    <div class="kolekcija-kartica" (click)="idiNaKolekciju(k.kolekcija_id)">
+      <div class="kolekcija-slika-wrapper">
+        @if (k.putanja_istaknute_slike) {
+        <img [src]="k.putanja_istaknute_slike" />
+        } @else {
+        <div class="kolekcija-ikonica">🎬</div>
+        }
+      </div>
+
+      <div class="kolekcija-sadrzaj">
+        <div class="kolekcija-naziv">{{ k.naziv_kolekcije }}</div>
+        <div class="kolekcija-opis">{{ k.opis }}</div>
+      </div>
+    </div>
+    }
+  </div>
+</main>

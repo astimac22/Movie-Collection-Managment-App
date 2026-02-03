@@ -1,0 +1,24 @@
+<header>
+  <h1>RWA Zadaca 2</h1>
+  <nav>
+    <a routerLink="/">Početna</a>
+    <a routerLink="/dokumentacija">Dokumentacija</a>
+
+    @if (!korisniciService.prijavljen()) {
+    <a routerLink="/prijava">Prijava</a>
+    <a routerLink="/registracija">Registracija</a>
+    } @if (korisniciService.moderator()) {
+    <a routerLink="/moderator">Moderator</a>
+    } @if (korisniciService.prijavljen()) {
+    <a routerLink="/filmoviPretrazivanje">Pretraživanje filmova</a>
+    <a routerLink="/mojeKolekcije">Moje kolekcije</a>
+    <button class="nav-link" (click)="korisniciService.odjava()">Odjava</button>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer>Andrija Štimac © 2025</footer>

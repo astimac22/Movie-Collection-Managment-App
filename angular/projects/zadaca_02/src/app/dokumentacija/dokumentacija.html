@@ -1,0 +1,135 @@
+<section class="dokumentacija">
+  <header class="naslov">Dokumentacija aplikacije</header>
+
+  <section class="blok">
+    <h2>Autor</h2>
+
+    <div class="autor-kartica">
+      <img src="/slike/autor_andrija.jpg" alt="Autor aplikacije" class="autor-slika" />
+
+      <div class="autor-podaci">
+        <p><strong>Ime i prezime:</strong> Andrija Štimac</p>
+        <p><strong>Fakultet:</strong> Fakultet organizacije i informatike</p>
+        <p><strong>E-mail:</strong> astimac22@foi.hr</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blok">
+    <h2>ERA model</h2>
+
+    <a href="/slike/ERA_model.png" target="_blank">
+      <img src="/slike/ERA_model.png" alt="ERA model" class="era-slika" />
+    </a>
+  </section>
+
+  <section class="blok">
+    <h2>Tablica 1. Pregled funkcionalnosti aplikacije</h2>
+
+    <table class="tablica">
+      <thead>
+        <tr>
+          <th>Uloga</th>
+          <th>Funkcionalnost</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Gost</td>
+          <td>Početna</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>Gost</td>
+          <td>Dokumentacija</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>Gost</td>
+          <td>Registracija</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>Gost</td>
+          <td>Prijava / Odjava</td>
+          <td>Da</td>
+        </tr>
+
+        <tr>
+          <td>Korisnik</td>
+          <td>Pregled javnih kolekcija</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>Korisnik</td>
+          <td>Moje kolekcije</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>Korisnik</td>
+          <td>Detalji kolekcije</td>
+          <td>Da</td>
+        </tr>
+        <tr>
+          <td>Korisnik</td>
+          <td>Upload vlastitog sadržaja</td>
+          <td>Da</td>
+        </tr>
+
+        <tr>
+          <td>Moderator</td>
+          <td>Upravljanje kolekcijama</td>
+          <td>Da</td>
+        </tr>
+
+        <tr>
+          <td>Admin</td>
+          <td>Upravljanje korisnicima</td>
+          <td>Ne</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="blok">
+    <h2>Funkcionalni i nefunkcionalni zahtjevi – Zadaća 2</h2>
+
+    <ul class="lista">
+      <li><strong>Prebacivanje aplikacije u Angular (TS + SCSS)</strong> – ✔️ implementirano</li>
+      <li><strong>Poslužitelj poslužuje Angular aplikaciju</strong> – ✔️ implementirano</li>
+      <li>
+        <strong>Pretraživanje javnog multimedijskog sadržaja (min. 3 znaka)</strong> – ✔️
+        implementirano
+        <br />
+        <small>Pretraga se izvršava na poslužiteljskoj strani i vraća samo potrebne podatke.</small>
+      </li>
+      <li><strong>Filtriranje po autoru i datumu</strong> – ❌ nije implementirano</li>
+      <li><strong>Paginacija kod pretraživanja i filtriranja</strong> – ❌ nije implementirano</li>
+      <li><strong>JWT zaštita minimalno 3 GET metode</strong> – ❌ nije implementirano</li>
+      <li><strong>reCaptcha v3</strong> – ❌ nije implementirano</li>
+      <li><strong>Aktivacija računa putem e-maila</strong> – ❌ nije implementirano</li>
+    </ul>
+  </section>
+
+  <section class="blok">
+    <h2>REST servis</h2>
+
+    <p>
+      Pozadinski dio aplikacije nudi REST servis koji podržava sve funkcionalnosti Angular klijenta
+      (korisnici, kolekcije, sadržaj, upload, TMDB).
+    </p>
+
+    <p>Servis je implementiran u Node.js okruženju i koristi SQLite bazu podataka.</p>
+  </section>
+
+  <section class="blok">
+    <h2>Dodatne informacije</h2>
+
+    <ul class="lista">
+      <li>Admin funkcionalnosti nisu implementirane.</li>
+      <li>JWT zaštita nije dodana</li>
+      <li>Implementirana je samo točka 15 iz Zadaće 2.</li>
+    </ul>
+  </section>
+</section>

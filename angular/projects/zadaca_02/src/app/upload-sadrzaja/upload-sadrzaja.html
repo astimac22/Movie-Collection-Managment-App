@@ -1,0 +1,52 @@
+<header>Upload vlastitog sadržaja</header>
+
+<main>
+  <div class="container">
+    <div class="poruka">{{ poruka() }}</div>
+
+    <div class="top-actions">
+      <button type="button" (click)="nazad()">Natrag</button>
+    </div>
+
+    <div class="info-kolekcija">Dodavanje sadržaja u kolekciju ID: {{ kolekcijaId }}</div>
+
+    <form (ngSubmit)="submit()">
+      <div class="form-row">
+        <label>Datoteka</label>
+        <input type="file" (change)="onFileChange($event)" />
+      </div>
+
+      <div class="form-row">
+        <label>Naziv</label>
+        <input
+          type="text"
+          [(ngModel)]="naziv"
+          name="naziv"
+          placeholder="Ako je prazno, uzima se ime datoteke"
+        />
+      </div>
+
+      <div class="form-row">
+        <label>Opis</label>
+        <textarea [(ngModel)]="opis" name="opis" rows="3"></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Tip</label>
+        <select [(ngModel)]="tip" name="tip">
+          <option value="slika">Slika</option>
+          <option value="video">Video</option>
+          <option value="ostalo">Ostalo</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Vidljivost</label>
+        <label> <input type="radio" [(ngModel)]="javan" name="javan" value="1" /> Javni </label>
+        <label> <input type="radio" [(ngModel)]="javan" name="javan" value="0" /> Privatni </label>
+      </div>
+
+      <button type="submit">Dodaj u kolekciju</button>
+    </form>
+  </div>
+</main>

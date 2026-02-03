@@ -1,0 +1,139 @@
+<main>
+  <section class="panel">
+    <h2>Kreiraj novu kolekciju</h2>
+
+    <form (ngSubmit)="kreiraj()">
+      <label for="naziv">Naziv kolekcije</label>
+      <input type="text" id="naziv" name="naziv" [(ngModel)]="naziv" />
+
+      <label for="opis">Opis</label>
+      <input type="text" id="opis" name="opis" [(ngModel)]="opis" />
+
+      <div class="checkbox-wrapper">
+        <input type="checkbox" id="javna" name="javna" [(ngModel)]="javna" />
+        <label for="javna">Javna kolekcija</label>
+      </div>
+
+      <button type="submit">Kreiraj</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Moje kolekcije</h2>
+
+    <div class="scroll-wrapper">
+      <table id="tablica-kolekcija">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Naziv</th>
+            <th>Opis</th>
+            <th>Javna</th>
+            <th>Korisnici</th>
+            <th>Akcije</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (k of kolekcije(); track k.kolekcija_id) {
+          <tr>
+            <td>{{ k.kolekcija_id }}</td>
+            <td>{{ k.naziv_kolekcije }}</td>
+            <td>{{ k.opis }}</td>
+            <td>{{ k.javna === 1 ? 'DA' : 'NE' }}</td>
+            <td>{{ k.broj_korisnika ?? '-' }}</td>
+            <td>
+              <button type="button" (click)="otvoriUredi(k)">Uredi</button>
+              <button type="button" (click)="otvoriKorisnike(k)">Upravljaj korisnicima</button>
+              <button type="button" class="secondary" (click)="obrisi(k.kolekcija_id)">
+                Obriši
+              </button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6">Nema kolekcija.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (urediPanel()) {
+  <section class="panel" id="uredi-kolekciju-panel">
+    <h2>Uredi kolekciju</h2>
+
+    <form (ngSubmit)="spremiUredi()">
+      <label for="uredi-id">ID</label>
+      <input type="text" id="uredi-id" name="urediId" [ngModel]="urediId" readonly />
+
+      <label for="uredi-naziv">Naziv</label>
+      <input type="text" id="uredi-naziv" name="urediNaziv" [(ngModel)]="urediNaziv" />
+
+      <label for="uredi-opis">Opis</label>
+      <input type="text" id="uredi-opis" name="urediOpis" [(ngModel)]="urediOpis" />
+
+      <div class="checkbox-wrapper">
+        <input type="checkbox" id="uredi-javna" name="urediJavna" [(ngModel)]="urediJavna" />
+        <label for="uredi-javna">Javna kolekcija</label>
+      </div>
+
+      <div class="gumbi">
+        <button type="submit">Spremi</button>
+        <button type="button" class="secondary" (click)="obrisi(urediId!)">Obriši</button>
+        <button type="button" (click)="zatvoriUredi()">Zatvori</button>
+      </div>
+    </form>
+  </section>
+  } @if (korisniciPanel()) {
+  <section class="panel" id="upravljanje-korisnicima-panel">
+    <h2>{{ naslovKorisnici }}</h2>
+
+    <div class="scroll-wrapper">
+      <table id="tablica-korisnika-kolekcije">
+        <thead>
+          <tr>
+            <th>ID korisnika</th>
+            <th>Korisničko ime</th>
+            <th>Email</th>
+            <th>Akcija</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (u of korisnici(); track (u.korisnik_id ?? u.id ?? u.email)) {
+          <tr>
+            <td>{{ u.korisnik_id ?? u.id }}</td>
+            <td>{{ u.korime }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <button type="button" class="secondary" (click)="ukloniKorisnika(u)">Ukloni</button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="4">Nema korisnika u kolekciji.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Dodaj korisnika u kolekciju</h3>
+    <form (ngSubmit)="dodajKorisnika()">
+      <label for="korime-dodaj">Korisničko ime ili email</label>
+      <input type="text" id="korime-dodaj" name="korimeDodaj" [(ngModel)]="korimeDodaj" />
+
+      <div class="gumbi">
+        <button type="submit">Dodaj korisnika</button>
+        <button type="button" (click)="zatvoriKorisnike()">Zatvori</button>
+      </div>
+    </form>
+  </section>
+  }
+
+  <div id="poruka" [style.color]="jeGreska() ? 'red' : 'green'">
+    {{ poruka() }}
+  </div>
+</main>

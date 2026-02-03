@@ -1,0 +1,24 @@
+<main>
+  <form (ngSubmit)="registriraj()">
+    <label>Ime</label>
+    <input type="text" [(ngModel)]="ime" name="ime" />
+
+    <label>Prezime</label>
+    <input type="text" [(ngModel)]="prezime" name="prezime" />
+
+    <label>Lozinka</label>
+    <input type="password" [(ngModel)]="lozinka" name="lozinka" />
+
+    <label>Email</label>
+    <input type="mail" [(ngModel)]="email" name="email" />
+
+    <label>Korisničko ime</label>
+    <input type="text" [(ngModel)]="korime" name="korime" />
+
+    <input type="submit" value="Registriraj" />
+  </form>
+
+  @if (poruka) {
+  <div class="poruka" [innerHTML]="poruka"></div>
+  }
+</main>

@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+header {
+  background-color: #2c3e50;
+  color: #ffffff;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+nav {
+  background-color: #34495e;
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 14px;
+
+  a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-right: 15px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+main {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 20px 40px;
+}
+
+.panel {
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+  h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+}
+
+form {
+  display: block;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #333333;
+}
+
+input[type='text'],
+input[type='password'],
+select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 3px;
+  border: 1px solid #bdc3c7;
+  outline: none;
+
+  &:focus {
+    border-color: #2980b9;
+  }
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 3px;
+  border: none;
+  background-color: #2c3e50;
+  color: #ffffff;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #1f2c3a;
+  }
+
+  &.secondary {
+    background-color: #c0392b;
+
+    &:hover {
+      background-color: #a93226;
+    }
+  }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+
+  input[type='checkbox'] {
+    margin-right: 8px;
+  }
+}
+
+.gumbi {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scroll-wrapper {
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 3px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  thead {
+    background-color: #ecf0f1;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+  }
+
+  th {
+    font-weight: bold;
+    color: #2c3e50;
+  }
+
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #fafafa;
+      }
+
+      &:hover {
+        background-color: #f2f7ff;
+      }
+    }
+  }
+}
+
+#poruka {
+  margin-top: 10px;
+  padding: 10px;
+  min-height: 20px;
+  font-size: 14px;
+}
